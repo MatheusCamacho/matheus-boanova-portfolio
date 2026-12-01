@@ -100,7 +100,7 @@
 }
 
 .heroGrid {
-  min-height: 620px;
+  min-height: clamp(420px, 62vh, 620px);
   display: grid;
   grid-template-columns: 1.08fr 0.92fr;
   gap: 80px;
@@ -135,20 +135,36 @@
   line-height: 1.32;
 }
 
-.heroAside {
-  height: 100%;
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-  padding-bottom: 40px;
+.heroActions {
+  display: grid;
+  width: min(100%, 340px);
+  justify-self: end;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 12px;
   text-transform: uppercase;
 }
 
-.heroAside span {
+.heroActions a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  border-top: 1px solid var(--line);
+}
+
+.heroActions a:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.heroActions a:hover,
+.heroActions a:focus-visible,
+.heroActions span {
   color: var(--accent);
-  margin-left: 12px;
+}
+
+.heroActions span {
+  white-space: nowrap;
 }
 
 .scrollCue {
@@ -453,12 +469,13 @@
   }
 
   .heroGrid {
-    min-height: 560px;
+    min-height: auto;
     grid-template-columns: 1fr;
+    gap: 34px;
   }
 
-  .heroAside {
-    display: none;
+  .heroActions {
+    justify-self: start;
   }
 
   .projectsGrid {
@@ -520,7 +537,6 @@
   }
 
   .heroGrid {
-    min-height: 580px;
     padding-top: 80px;
   }
 

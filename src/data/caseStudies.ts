@@ -5,6 +5,7 @@ export type CaseStudy = {
   name: string;
   kicker: string;
   summary: string;
+  contribution: string;
   year: string;
   role: string;
   repository: string;
@@ -14,6 +15,7 @@ export type CaseStudy = {
   secondaryImage?: string;
   secondaryImageAlt?: string;
   secondaryImageCaption?: string;
+  demo?: { src: string; captions: Record<Locale, string> };
   theme: "finance" | "jobs" | "terminal" | "system" | "uniflow";
   technologies: string[];
   overview: string[];
@@ -31,6 +33,7 @@ export const caseStudies: CaseStudy[] = [
     kicker: "Pokémon tratado como sistema de dados, não como uma lista de cards.",
     summary:
       "Aplicação desktop para explorar espécies, comparar atributos, montar e salvar times e analisar fraquezas, cobertura de tipos e golpes em uma interface de pesquisa.",
+    contribution: "Desenvolvi a interface de pesquisa e comparação, organizei a integração com a PokéAPI e empacotei o aplicativo para Windows e Linux com releases automatizadas.",
     year: "2026",
     role: "Projeto pessoal · Desktop / full stack",
     repository: "https://github.com/MatheusCamacho/pokegrid",
@@ -90,6 +93,7 @@ export const caseStudies: CaseStudy[] = [
     kicker: "Finanças pessoais sem planilha complicada.",
     summary:
       "Aplicação full stack para acompanhar entradas, despesas, orçamentos, metas e recorrências em um único lugar.",
+    contribution: "Modelei as regras de lançamentos, orçamentos e metas. Implementei a API com autenticação JWT, a persistência em PostgreSQL e os testes das rotinas financeiras.",
     year: "2026",
     role: "Projeto pessoal · Full stack",
     repository: "https://github.com/MatheusCamacho/saldo-claro",
@@ -150,6 +154,7 @@ export const caseStudies: CaseStudy[] = [
     kicker: "Menos abas abertas. Mais clareza na busca.",
     summary:
       "SPA em Vue para organizar candidaturas, acompanhar etapas de processos seletivos e visualizar o andamento da busca por oportunidades.",
+    contribution: "Desenvolvi a SPA em Vue e organizei o fluxo de candidaturas em um quadro por etapas. Separei os cálculos dos indicadores da interface e mantive o armazenamento no navegador.",
     year: "2026",
     role: "Projeto pessoal · Frontend",
     repository: "https://github.com/MatheusCamacho/jobtrack-vue",
@@ -206,6 +211,7 @@ export const caseStudies: CaseStudy[] = [
     name: "UniFlow",
     kicker: "Uma agenda para a rotina acadêmica.",
     summary: "Aplicação full stack para reunir disciplinas, tarefas e compromissos e sincronizar a agenda com o Google Calendar.",
+    contribution: "Transformei um trabalho de faculdade em uma ferramenta para a minha rotina. Implementei a sincronização com o Google Calendar e redesenhei o agendamento para facilitar o uso no celular.",
     year: "2026",
     role: "Projeto pessoal · Full stack",
     repository: "https://github.com/MatheusCamacho/UniFlow",
@@ -214,6 +220,10 @@ export const caseStudies: CaseStudy[] = [
     secondaryImage: "/projects/uniflow-hoje.webp",
     secondaryImageAlt: "Tela Hoje do UniFlow com indicadores de tarefas, prazos e compromissos",
     secondaryImageCaption: "Tela Hoje — prazos, tarefas atrasadas e compromissos reunidos em um resumo. Captura com dados de demonstração.",
+    demo: {
+      src: "/projects/uniflow-demo.mp4",
+      captions: { pt: "/projects/uniflow-demo-pt.vtt", en: "/projects/uniflow-demo-en.vtt" },
+    },
     theme: "uniflow",
     technologies: ["React", "TypeScript", "Vite", "Python", "FastAPI", "SQLAlchemy", "SQLite", "Google Calendar API"],
     overview: [
@@ -258,6 +268,7 @@ export const caseStudies: CaseStudy[] = [
     kicker: "Um sistema completo sem precisar de interface gráfica.",
     summary:
       "Aplicação de terminal em Python para cadastrar apostas, persistir dados em PostgreSQL e simular a divisão do prêmio de um bolão da Copa do Mundo.",
+    contribution: "Separei a interface de terminal, as regras do bolão e o acesso ao banco. Implementei a divisão proporcional do prêmio com Decimal e testei os cálculos sem depender do PostgreSQL.",
     year: "2026",
     role: "Projeto pessoal · Python / dados",
     repository: "https://github.com/MatheusCamacho/bolao-copa-python",
@@ -312,7 +323,7 @@ export const caseStudies: CaseStudy[] = [
 ];
 
 export type CaseStudyCopy = Pick<CaseStudy,
-  "kicker" | "summary" | "role" | "imageAlt" | "secondaryImageAlt" | "secondaryImageCaption" |
+  "kicker" | "summary" | "contribution" | "role" | "imageAlt" | "secondaryImageAlt" | "secondaryImageCaption" |
   "overview" | "highlights" | "decisions" | "learnings">;
 
 export function getCaseStudy(slug: string, locale: Locale): CaseStudy | undefined {

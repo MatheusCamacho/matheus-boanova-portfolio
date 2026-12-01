@@ -4,6 +4,7 @@ export const englishCaseStudies: Record<CaseStudySlug, CaseStudyCopy> = {
   pokegrid: {
     kicker: "A research tool for Pokémon data.",
     summary: "A desktop app for exploring species, comparing stats, saving teams, and analyzing weaknesses, type coverage, and moves.",
+    contribution: "I built the research and comparison interface, integrated PokéAPI through a local service, and packaged the app for Windows and Linux with automated releases.",
     role: "Personal project · Desktop / full stack",
     imageAlt: "POKÉGRID species research and comparison interface",
     overview: [
@@ -34,6 +35,7 @@ export const englishCaseStudies: Record<CaseStudySlug, CaseStudyCopy> = {
   "saldo-claro": {
     kicker: "Personal finance without a complicated spreadsheet.",
     summary: "A full-stack app for tracking income, expenses, budgets, savings goals, and recurring transactions in one place.",
+    contribution: "I modeled the rules for transactions, budgets, and savings goals. I implemented the JWT-protected API, PostgreSQL persistence, and tests for the financial workflows.",
     role: "Personal project · Full stack",
     imageAlt: "SaldoClaro overview dashboard",
     secondaryImageAlt: "SaldoClaro sign-in screen",
@@ -66,6 +68,7 @@ export const englishCaseStudies: Record<CaseStudySlug, CaseStudyCopy> = {
   jobtrack: {
     kicker: "Fewer open tabs. A clearer job search.",
     summary: "A Vue single-page app for organizing job applications and tracking interview stages and job-search progress.",
+    contribution: "I built the Vue application and organized the job-search workflow around a board with distinct stages. I separated the dashboard calculations from the interface and kept storage in the browser.",
     role: "Personal project · Frontend",
     imageAlt: "JobTrack overview dashboard",
     overview: [
@@ -96,6 +99,7 @@ export const englishCaseStudies: Record<CaseStudySlug, CaseStudyCopy> = {
   uniflow: {
     kicker: "A planner for academic life.",
     summary: "A full-stack app that brings courses, assignments, and events together and keeps its calendar in sync with Google Calendar.",
+    contribution: "I turned a college assignment into a tool for my own academic routine. I built the Google Calendar sync and redesigned event scheduling to make it easier to use on a phone.",
     role: "Personal project · Full stack",
     imageAlt: "UniFlow monthly calendar with the day's appointments and event form",
     secondaryImageAlt: "UniFlow Today dashboard showing task counts, deadlines, and appointments",
@@ -128,6 +132,7 @@ export const englishCaseStudies: Record<CaseStudySlug, CaseStudyCopy> = {
   "bolao-da-copa": {
     kicker: "A complete system that runs in the terminal.",
     summary: "A Python command-line app for recording bets, storing them in PostgreSQL, and simulating payouts for a World Cup betting pool.",
+    contribution: "I separated the terminal interface, pool rules, and data access. I implemented proportional payouts with Decimal and tested the calculations independently of PostgreSQL.",
     role: "Personal project · Python / data",
     imageAlt: "Terminal interface for the Bolão da Copa betting pool",
     overview: [

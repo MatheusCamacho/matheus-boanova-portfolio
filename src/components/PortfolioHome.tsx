@@ -39,8 +39,11 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
             </p>
           </div>
 
-          <div className={styles.heroAside}>
-            <a href={`#${sections.projects}`}>{copy.projects} <span>—</span></a>
+          <div className={styles.heroActions}>
+            <a href={`#${sections.projects}`}>{copy.viewProjects}<span aria-hidden="true">↓</span></a>
+            <a href={`/resume/matheus-boanova-camacho-${locale}.pdf`} download>
+              {copy.downloadResume}<span aria-hidden="true">PDF ↓</span>
+            </a>
           </div>
         </div>
 

@@ -60,6 +60,68 @@
   line-height: 1.45;
 }
 
+.heroDetails {
+  max-width: 520px;
+  margin-left: auto;
+}
+
+.contribution {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+
+.contribution h2 {
+  margin: 0 0 8px;
+  color: #625d55;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.contribution p {
+  margin: 0;
+  color: #56514a;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.demoSection {
+  padding: 74px 0 100px;
+  border-bottom: 1px solid var(--line);
+}
+
+.demoSection h2 {
+  margin: 0 0 24px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(30px, 4vw, 54px);
+  font-weight: 400;
+  letter-spacing: -.045em;
+}
+
+.demo {
+  max-width: 1120px;
+  margin: 0;
+}
+
+.demo video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  background: #201b35;
+}
+
+.demo figcaption,
+.demoDescription {
+  margin: 14px 0 0;
+  max-width: 70ch;
+  color: #625d55;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 .coverSection {
   padding: 0 0 170px;
   border-bottom: 1px solid var(--line);
@@ -330,6 +392,7 @@
   .page { width: min(100% - 64px, 1440px); }
   .heroGrid, .overviewGrid, .learningGrid { grid-template-columns: 1fr; }
   .summary { margin: 0; }
+  .heroDetails { margin-left: 0; }
   .stackBlock { border-left: 0; border-top: 1px solid var(--line); padding: 46px 0 0; }
   .decisions { grid-template-columns: 1fr; }
   .decisions article + article { border-left: 0; padding-left: 0; }
@@ -338,6 +401,8 @@
 }
 
 @media (max-width: 720px) {
+  .demoSection { padding: 52px 0 68px; }
+
   .page { width: calc(100% - 40px); }
   .hero { padding-top: 36px; }
   .eyebrow { grid-template-columns: 1fr auto; gap: 18px; }

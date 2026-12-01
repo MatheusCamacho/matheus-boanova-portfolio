@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.800
+UniFlow calendar with sample data.
+
+00:00:02.800 --> 00:00:07.600
+Create “Networking Review” and set the start time to 14:20.
+
+00:00:07.600 --> 00:00:09.800
+Choose 90 minutes. The event will end at 15:50.
+
+00:00:09.800 --> 00:00:13.400
+Schedule the event. It is now saved in UniFlow.
+
+00:00:13.400 --> 00:00:19.700
+Open All events and search for “revisao redes”.
+
+00:00:19.700 --> 00:00:26.000
+Pending: the event is saved and waiting for a Google connection.
