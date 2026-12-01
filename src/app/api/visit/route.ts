@@ -1,94 +1,96 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
+import { siteConfig } from "@/lib/site";
 
-const COOKIE_NAME = "mbc_visit_alert";
-const COOKIE_TTL_SECONDS = 60 * 60 * 24;
-const BOT_PATTERN =
-  /bot|crawler|spider|slurp|preview|facebookexternalhit|whatsapp|discordbot|telegrambot|linkedinbot|googleother|headless/i;
+const ALERT_INTERVAL_MS = 15 * 60 * 1000;
+const VISIT_PAGE = /^(?:\/|\/en|\/projetos\/[a-z0-9-]+|\/en\/projects\/[a-z0-9-]+)$/;
+const AUTOMATED_AGENT = /bot|crawler|spider|slurp|preview|facebookexternalhit|whatsapp|headless/i;
+const visitTime = new Intl.DateTimeFormat("pt-BR", {
+  timeZone: "America/Sao_Paulo",
+  dateStyle: "medium",
+  timeStyle: "short",
+});
 
-function currentPage(request: NextRequest) {
-  const referer = request.headers.get("referer");
+let confirmedWindow: number | undefined;
 
-  if (!referer) return "/";
-
-  try {
-    const url = new URL(referer);
-    return url.pathname || "/";
-  } catch {
-    return "/";
-  }
+function reply(status: number) {
+  return new NextResponse(null, { status, headers: { "Cache-Control": "no-store" } });
 }
 
-function formatVisitTime() {
-  return new Intl.DateTimeFormat("pt-BR", {
-    timeZone: "America/Sao_Paulo",
-    dateStyle: "medium",
-    timeStyle: "medium",
-  }).format(new Date());
+function isPortfolioVisit(request: NextRequest) {
+  const { headers } = request;
+  const origin = headers.get("origin");
+  const referer = headers.get("referer");
+  if (!origin || !referer ||
+    headers.get("sec-fetch-site") !== "same-origin" ||
+    headers.get("sec-fetch-mode") !== "same-origin" ||
+    headers.get("sec-fetch-dest") !== "empty") {
+    return false;
+  }
+
+  try {
+    const page = new URL(referer);
+    if (page.origin !== origin || !VISIT_PAGE.test(page.pathname)) return false;
+
+    if (process.env.VERCEL === "1") {
+      const deploymentDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+      return origin === siteConfig.url || (!!deploymentDomain && origin === `https://${deploymentDomain}`);
+    }
+
+    return page.protocol === request.nextUrl.protocol && page.host === headers.get("host");
+  } catch {
+    return false;
+  }
 }
 
 export async function POST(request: NextRequest) {
-  const origin = request.headers.get("origin");
+  if (!isPortfolioVisit(request)) return reply(403);
+  const length = request.headers.get("content-length");
+  if ((length !== null && length !== "0") ||
+    request.headers.has("transfer-encoding") || request.headers.has("content-type")) return reply(400);
 
-  if (!origin || origin !== request.nextUrl.origin) {
-    return NextResponse.json({ ok: false }, { status: 403 });
-  }
+  const agent = request.headers.get("user-agent");
+  const purpose = request.headers.get("sec-purpose") ?? request.headers.get("purpose");
+  if (!agent || AUTOMATED_AGENT.test(agent) || purpose?.includes("prefetch")) return reply(204);
 
-  if (request.cookies.get(COOKIE_NAME)?.value === "1") {
-    return NextResponse.json({ ok: true, status: "already-notified" });
-  }
-
-  const userAgent = request.headers.get("user-agent") ?? "";
-  if (BOT_PATTERN.test(userAgent)) {
-    return NextResponse.json({ ok: true, status: "ignored-bot" });
-  }
-
-  const enabled = process.env.VISIT_ALERT_ENABLED === "true";
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.VISIT_ALERT_TO;
   const from = process.env.VISIT_ALERT_FROM;
-
-  if (!enabled || !apiKey || !to || !from) {
-    return NextResponse.json({ ok: true, status: "disabled" });
+  if (process.env.VISIT_ALERT_ENABLED !== "true" ||
+    (process.env.VERCEL === "1" && process.env.VERCEL_ENV !== "production")) return reply(204);
+  if (!apiKey || !from) {
+    console.error("Visit alert is enabled but Resend is not configured.");
+    return reply(503);
   }
 
-  const page = currentPage(request);
-  const visitedAt = formatVisitTime();
+  const windowStart = Math.floor(Date.now() / ALERT_INTERVAL_MS) * ALERT_INTERVAL_MS;
+  if (windowStart === confirmedWindow) return reply(202);
 
-  const resendResponse = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from,
-      to: [to],
-      subject: "Nova visita no seu portfólio",
-      html: `
-        <div style="font-family:Arial,sans-serif;line-height:1.6;color:#111">
-          <h2 style="margin:0 0 16px">Seu portfólio recebeu uma nova visita.</h2>
-          <p style="margin:0 0 8px"><strong>Página:</strong> ${page}</p>
-          <p style="margin:0"><strong>Horário:</strong> ${visitedAt}</p>
-          <p style="margin:24px 0 0;color:#666;font-size:13px">Nenhum IP, localização ou dado pessoal do visitante foi armazenado por este aviso.</p>
-        </div>
-      `,
-    }),
-  });
+  try {
+    const result = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      redirect: "error",
+      signal: AbortSignal.timeout(5000),
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+        "Idempotency-Key": `portfolio-visit/${windowStart}`,
+      },
+      body: JSON.stringify({
+        from,
+        to: [process.env.VISIT_ALERT_TO?.trim() || siteConfig.email],
+        subject: "Visita ao seu portfólio",
+        text: `O portfólio recebeu pelo menos uma visita no intervalo de 15 minutos iniciado em ${visitTime.format(windowStart)} (horário de Brasília).`,
+      }),
+    });
 
-  if (!resendResponse.ok) {
-    const details = await resendResponse.text();
-    console.error("Visit alert email failed:", details);
-    return NextResponse.json({ ok: false, status: "email-failed" }, { status: 502 });
+    if (!result.ok) {
+      console.error("Visit alert provider returned status", result.status);
+      return reply(503);
+    }
+
+    confirmedWindow = windowStart;
+    return reply(202);
+  } catch {
+    console.error("Visit alert provider request failed.");
+    return reply(503);
   }
-
-  const response = NextResponse.json({ ok: true, status: "sent" });
-  response.cookies.set(COOKIE_NAME, "1", {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    maxAge: COOKIE_TTL_SECONDS,
-    path: "/",
-  });
-
-  return response;
 }

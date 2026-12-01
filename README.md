@@ -149,6 +149,12 @@ Além da apresentação dos projetos, o portfólio possui:
 
 Para usar um endereço canônico específico, defina `NEXT_PUBLIC_SITE_URL`. Na Vercel, o build pode usar o domínio de produção fornecido pela plataforma.
 
+## Alertas de visita
+
+Configure `VISIT_ALERT_ENABLED=true`, `RESEND_API_KEY`, `VISIT_ALERT_FROM` e, opcionalmente, `VISIT_ALERT_TO` nas variáveis de produção da Vercel e refaça o deploy. O destinatário padrão é o e-mail de contato deste portfólio. Use uma chave Resend com permissão de envio e mantenha-a nas variáveis do servidor. O remetente de teste `onboarding@resend.dev` só entrega ao endereço da própria conta Resend. Se forem diferentes, configure um remetente de domínio já verificado.
+
+O navegador solicita o aviso ao abrir uma página visível pela primeira vez em uma sessão da aba. O Resend deduplica os envios para que o portfólio inteiro gere no máximo um e-mail por intervalo de 15 minutos. A mensagem informa apenas o intervalo, sem IP, localização, dados do navegador ou endereço da página. Deploys de preview da Vercel ficam com o envio desativado.
+
 ## Experiência e formação
 
 O portfólio também apresenta parte da minha trajetória em desenvolvimento de software, incluindo minha formação em Análise e Desenvolvimento de Sistemas e minha participação no programa CWI Crescer.

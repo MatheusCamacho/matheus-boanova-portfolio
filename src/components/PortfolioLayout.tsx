@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { VisitNotifier } from "@/components/VisitNotifier";
 import { portfolioCopy } from "@/data/portfolioCopy";
 import { languageAlternates, languageTags, localizedPath, openGraphLocales, siteConfig, type Locale } from "@/lib/site";
@@ -32,7 +33,9 @@ export function portfolioMetadata(locale: Locale): Metadata {
   };
 }
 
-export function PortfolioLayout({ children, locale }: Readonly<{ children: React.ReactNode; locale: Locale }>) {
+export async function PortfolioLayout({ children, locale }: Readonly<{ children: React.ReactNode; locale: Locale }>) {
+  await connection();
+
   return (
     <html lang={languageTags[locale]}>
       <body>
