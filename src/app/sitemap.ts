@@ -1,22 +1,18 @@
 import type { MetadataRoute } from "next";
 import { caseStudies } from "@/data/caseStudies";
-import { siteConfig } from "@/lib/site";
+import { languageAlternates, locales, localizedPath, siteConfig } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
-  return [
-    {
-      url: siteConfig.url,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 1,
+  return locales.flatMap((locale) => [undefined, ...caseStudies.map(({ slug }) => slug)].map((slug) => ({
+    url: `${siteConfig.url}${localizedPath(locale, slug)}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: slug ? 0.8 : 1,
+    alternates: {
+      languages: Object.fromEntries(Object.entries(languageAlternates(slug))
+        .map(([lang, path]) => [lang, `${siteConfig.url}${path}`])),
     },
-    ...caseStudies.map((project) => ({
-      url: `${siteConfig.url}/projetos/${project.slug}`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
-  ];
+  })));
 }

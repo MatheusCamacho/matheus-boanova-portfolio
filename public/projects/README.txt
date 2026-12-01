@@ -1,9 +1,7 @@
-Coloque aqui as imagens dos três projetos principais.
+Capturas dos projetos em WebP, com proporção aproximada de 16:9 para as capas.
 
-Nomes sugeridos:
-- saldo-claro.webp
-- jobtrack.webp
-- bolao-copa.webp
+O UniFlow usa uniflow-agenda.webp no cartão da home e na capa do estudo de caso.
+uniflow-hoje.webp é a imagem complementar. Ambas foram capturadas com dados de demonstração.
 
-Formato recomendado: WEBP ou PNG, proporção aproximada 16:9 e largura de 1400px ou mais.
-Depois, descomente as linhas `image` e `imageAlt` em src/data/projects.ts.
+Os cartões são configurados em src/data/projects.ts. As capas, legendas e imagens
+complementares ficam em src/data/caseStudies.ts, com traduções em src/data/caseStudies.en.ts.

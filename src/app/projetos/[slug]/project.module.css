@@ -152,6 +152,12 @@
   text-transform: uppercase;
 }
 
+.stackBlock a + a {
+  display: block;
+  width: fit-content;
+  margin-top: 12px;
+}
+
 .featuresGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -318,6 +324,7 @@
 .jobs .kicker { color: #52702d; }
 .terminal .kicker { color: #84613c; }
 .system .kicker { color: #6f8500; }
+.uniflow .kicker { color: #52427e; }
 
 @media (max-width: 1050px) {
   .page { width: min(100% - 64px, 1440px); }

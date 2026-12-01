@@ -1,5 +1,7 @@
+export type CaseStudySlug = "pokegrid" | "saldo-claro" | "jobtrack" | "uniflow" | "bolao-da-copa";
+
 export type CaseStudy = {
-  slug: string;
+  slug: CaseStudySlug;
   name: string;
   kicker: string;
   summary: string;
@@ -12,13 +14,13 @@ export type CaseStudy = {
   secondaryImage?: string;
   secondaryImageAlt?: string;
   secondaryImageCaption?: string;
-  theme: "finance" | "jobs" | "terminal" | "system";
+  theme: "finance" | "jobs" | "terminal" | "system" | "uniflow";
   technologies: string[];
   overview: string[];
   highlights: string[];
   decisions: { title: string; text: string }[];
   learnings: string[];
-  nextSlug: string;
+  nextSlug: CaseStudySlug;
   nextName: string;
 };
 
@@ -34,7 +36,7 @@ export const caseStudies: CaseStudy[] = [
     repository: "https://github.com/MatheusCamacho/pokegrid",
     release: "https://github.com/MatheusCamacho/pokegrid/releases/latest",
     image: "/projects/pokegrid.webp",
-    imageAlt: "Capa gráfica do POKÉGRID Field Research System",
+    imageAlt: "Interface de pesquisa e comparação de espécies do POKÉGRID",
     theme: "system",
     technologies: [
       "Electron",
@@ -196,8 +198,59 @@ export const caseStudies: CaseStudy[] = [
       "Separar regra de cálculo de componente visual para facilitar testes.",
       "Construir responsividade e temas sem depender de uma biblioteca de componentes pronta.",
     ],
-    nextSlug: "bolao-da-copa",
-    nextName: "Bolão da Copa",
+    nextSlug: "uniflow",
+    nextName: "UniFlow",
+  },
+  {
+    slug: "uniflow",
+    name: "UniFlow",
+    kicker: "Uma agenda para a rotina acadêmica.",
+    summary: "Aplicação full stack para reunir disciplinas, tarefas e compromissos e sincronizar a agenda com o Google Calendar.",
+    year: "2026",
+    role: "Projeto pessoal · Full stack",
+    repository: "https://github.com/MatheusCamacho/UniFlow",
+    image: "/projects/uniflow-agenda.webp",
+    imageAlt: "Agenda mensal do UniFlow com compromissos do dia e formulário de agendamento",
+    secondaryImage: "/projects/uniflow-hoje.webp",
+    secondaryImageAlt: "Tela Hoje do UniFlow com indicadores de tarefas, prazos e compromissos",
+    secondaryImageCaption: "Tela Hoje — prazos, tarefas atrasadas e compromissos reunidos em um resumo. Captura com dados de demonstração.",
+    theme: "uniflow",
+    technologies: ["React", "TypeScript", "Vite", "Python", "FastAPI", "SQLAlchemy", "SQLite", "Google Calendar API"],
+    overview: [
+      "O UniFlow começou como um trabalho de faculdade. Passei a desenvolvê-lo para organizar minha rotina acadêmica, com disciplinas, entregas e compromissos em um só lugar.",
+      "A aplicação pode ser usada no navegador do computador ou do celular. A tela Hoje mostra o que merece atenção e a Agenda reúne eventos locais, agendas importadas e compromissos sincronizados com o Google Calendar.",
+    ],
+    highlights: [
+      "Agenda mensal com visualizações do dia, dos próximos eventos e do histórico",
+      "Criação e edição de compromissos com horários, duração e eventos de dia inteiro",
+      "Busca por título, local ou disciplina, com filtro por origem",
+      "Sincronização em dois sentidos com a agenda principal do Google",
+      "Status de sincronização e alterações pendentes por evento",
+      "Tarefas por disciplina e avisos de prazos",
+      "Importação de agendas por arquivo ou link iCalendar",
+      "Interface responsiva para desktop e celular",
+    ],
+    decisions: [
+      {
+        title: "Integração em segundo plano",
+        text: "Um processo separado executa a sincronização periódica. O backend associa eventos locais aos IDs do Google e usa um cursor para buscar alterações incrementais.",
+      },
+      {
+        title: "Alterações salvas localmente",
+        text: "O UniFlow salva a alteração no SQLite antes de enviar ao Google. Se o serviço externo falhar, o evento continua disponível e a interface indica que há algo pendente.",
+      },
+      {
+        title: "Autorização independente do login",
+        text: "A conta do UniFlow organiza os dados locais. O OAuth concede acesso ao calendário separadamente e o backend armazena os tokens criptografados.",
+      },
+    ],
+    learnings: [
+      "Tratar sincronização como um processo que pode falhar, receber novas tentativas e precisar evitar duplicações.",
+      "Trabalhar com fusos horários e eventos de dia inteiro em dois sistemas diferentes.",
+      "Rever o fluxo de cadastro e edição pensando também no uso pelo celular.",
+    ],
+    nextSlug: "pokegrid",
+    nextName: "POKÉGRID",
   },
   {
     slug: "bolao-da-copa",
@@ -258,6 +311,14 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-export function getCaseStudy(slug: string) {
-  return caseStudies.find((project) => project.slug === slug);
+export type CaseStudyCopy = Pick<CaseStudy,
+  "kicker" | "summary" | "role" | "imageAlt" | "secondaryImageAlt" | "secondaryImageCaption" |
+  "overview" | "highlights" | "decisions" | "learnings">;
+
+export function getCaseStudy(slug: string, locale: Locale): CaseStudy | undefined {
+  const project = caseStudies.find((entry) => entry.slug === slug);
+  if (!project || locale === "pt") return project;
+  return { ...project, ...englishCaseStudies[project.slug] };
 }
+import type { Locale } from "@/lib/site";
+import { englishCaseStudies } from "./caseStudies.en";

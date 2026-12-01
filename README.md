@@ -44,11 +44,19 @@ Possui gerenciamento de candidaturas, etapas de processo, métricas e armazename
 
 ### Bolão da Copa
 
+Disponível na seção **Mais projetos**.
+
 Aplicação de terminal desenvolvida em Python para gerenciamento de apostas e pontuações de um bolão de futebol.
 
 O projeto trabalha com PostgreSQL, organização em camadas, regras de negócio e testes automatizados.
 
 [Ver repositório](https://github.com/MatheusCamacho/bolao-copa-python)
+
+### UniFlow
+
+Organizador acadêmico para disciplinas, tarefas e compromissos, com agenda pesquisável e sincronização bidirecional com o Google Calendar.
+
+[Ver repositório](https://github.com/MatheusCamacho/UniFlow)
 
 ### Outros projetos
 
@@ -72,8 +80,11 @@ Rotas:
 /projetos/pokegrid
 /projetos/saldo-claro
 /projetos/jobtrack
+/projetos/uniflow
 /projetos/bolao-da-copa
 ```
+
+A home em inglês fica em `/en`. Os estudos de caso em inglês ficam em `/en/projects/<slug>`. O seletor no cabeçalho abre a página equivalente no outro idioma.
 
 ## Estrutura
 
@@ -81,9 +92,8 @@ Rotas:
 src/
 ├── app/
 │   ├── api/
-│   ├── projetos/
-│   ├── layout.tsx
-│   └── page.tsx
+│   ├── (pt)/
+│   └── en/
 ├── components/
 ├── data/
 └── lib/
@@ -136,6 +146,8 @@ Além da apresentação dos projetos, o portfólio possui:
 * sitemap e robots.txt;
 * links para GitHub, LinkedIn e contato;
 * sistema opcional de notificação de novas visitas.
+
+Para usar um endereço canônico específico, defina `NEXT_PUBLIC_SITE_URL`. Na Vercel, o build pode usar o domínio de produção fornecido pela plataforma.
 
 ## Experiência e formação
 

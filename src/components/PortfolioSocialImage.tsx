@@ -1,10 +1,9 @@
 import { ImageResponse } from "next/og";
+import { portfolioCopy } from "@/data/portfolioCopy";
+import type { Locale } from "@/lib/site";
 
-export const alt = "Matheus Boanova Camacho — Desenvolvedor de software";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
-
-export default function Image() {
+export function portfolioSocialImage(locale: Locale) {
+  const copy = portfolioCopy[locale];
   return new ImageResponse(
     (
       <div
@@ -45,7 +44,7 @@ export default function Image() {
             MATHEUS BOANOVA CAMACHO
           </div>
           <div style={{ display: "flex", marginTop: 36, fontSize: 34 }}>
-            Desenvolvedor de software.
+            {copy.position}.
           </div>
         </div>
 
@@ -57,11 +56,11 @@ export default function Image() {
             color: "#6d6a64",
           }}
         >
-          <span>Frontend · Backend · Sistemas</span>
-          <span>Pelotas, RS — Brasil</span>
+          <span>{copy.socialTopics}</span>
+          <span>{copy.location}</span>
         </div>
       </div>
     ),
-    size,
+    { width: 1200, height: 630 },
   );
 }
