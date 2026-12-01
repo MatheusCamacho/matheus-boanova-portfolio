@@ -17,28 +17,22 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
 
       <section className={styles.hero}>
         <div className={styles.heroMeta}>
-          <SectionLabel number="01">{copy.position}</SectionLabel>
+          <SectionLabel number="01">{copy.portfolioLabel}</SectionLabel>
           <div className={styles.heroLocation}>
             <span>{copy.location}</span>
             <span>2026</span>
           </div>
         </div>
 
-        <div className={styles.heroGrid}>
-          <div>
-            <h1>
-              Matheus
-              <br />
-              Boanova
-              <br />
-              Camacho
-            </h1>
-            <h2>{copy.position}.</h2>
-            <p>
-              {copy.intro}
-            </p>
-          </div>
-
+        <div className={styles.heroContent}>
+          <h1>
+            Matheus
+            <br />
+            Boanova
+            <br />
+            Camacho
+          </h1>
+          <p className={styles.heroRole}>{copy.position}</p>
           <div className={styles.heroActions}>
             <a href={`#${sections.projects}`}>{copy.viewProjects}<span aria-hidden="true">↓</span></a>
             <a href={`/resume/matheus-boanova-camacho-${locale}.pdf`} download>
@@ -46,8 +40,6 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
             </a>
           </div>
         </div>
-
-        <a className={styles.scrollCue} href={`#${sections.projects}`} aria-label={copy.jumpToProjects}>↓</a>
       </section>
 
       <section id={sections.projects} className={styles.section}>

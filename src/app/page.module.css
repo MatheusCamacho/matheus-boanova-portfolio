@@ -57,10 +57,8 @@
 }
 
 .hero {
-  min-height: calc(100vh - 96px);
-  padding: 54px 0 80px;
+  padding: clamp(32px, 5vh, 54px) 0 clamp(56px, 9vh, 96px);
   border-bottom: 1px solid var(--line);
-  position: relative;
 }
 
 .heroMeta,
@@ -99,13 +97,8 @@
   background: #aaa49a;
 }
 
-.heroGrid {
-  min-height: clamp(420px, 62vh, 620px);
-  display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
-  gap: 80px;
-  align-items: end;
-  padding-top: 40px;
+.heroContent {
+  margin-top: clamp(64px, 10vh, 128px);
 }
 
 .hero h1 {
@@ -119,41 +112,30 @@
   text-transform: uppercase;
 }
 
-.hero h2 {
-  margin: 0 0 18px;
+.heroRole {
+  margin: 0;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(38px, 4vw, 62px);
-  line-height: 0.98;
+  font-size: clamp(34px, 3.3vw, 54px);
+  line-height: 1;
   font-weight: 400;
   letter-spacing: -0.035em;
 }
 
-.hero p {
-  max-width: 580px;
-  margin: 0;
-  font-size: 18px;
-  line-height: 1.32;
-}
-
 .heroActions {
-  display: grid;
-  width: min(100%, 340px);
-  justify-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  margin-top: 24px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 12px;
   text-transform: uppercase;
 }
 
 .heroActions a {
-  display: flex;
-  justify-content: space-between;
+  display: inline-flex;
   align-items: center;
   gap: 12px;
   min-height: 48px;
-  border-top: 1px solid var(--line);
-}
-
-.heroActions a:last-child {
   border-bottom: 1px solid var(--line);
 }
 
@@ -165,19 +147,6 @@
 
 .heroActions span {
   white-space: nowrap;
-}
-
-.scrollCue {
-  position: absolute;
-  bottom: 28px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 30px;
-  transition: transform 180ms ease;
-}
-
-.scrollCue:hover {
-  transform: translate(-50%, 6px);
 }
 
 .section {
@@ -468,16 +437,6 @@
     width: min(100% - 64px, 1440px);
   }
 
-  .heroGrid {
-    min-height: auto;
-    grid-template-columns: 1fr;
-    gap: 34px;
-  }
-
-  .heroActions {
-    justify-self: start;
-  }
-
   .projectsGrid {
     grid-template-columns: 1fr 1fr;
   }
@@ -536,20 +495,8 @@
     display: none;
   }
 
-  .heroGrid {
-    padding-top: 80px;
-  }
-
   .hero h1 {
     font-size: clamp(58px, 17vw, 96px);
-  }
-
-  .hero h2 {
-    font-size: 34px;
-  }
-
-  .hero p {
-    font-size: 16px;
   }
 
   .section {
@@ -647,8 +594,7 @@
   }
 
   .hero {
-    min-height: auto;
-    padding: 34px 0 78px;
+    padding: 34px 0 56px;
   }
 
   .heroMeta,
@@ -656,9 +602,8 @@
     gap: 22px;
   }
 
-  .heroGrid {
-    min-height: auto;
-    padding-top: 58px;
+  .heroContent {
+    margin-top: 46px;
   }
 
   .hero h1 {
@@ -666,20 +611,14 @@
     line-height: 0.84;
   }
 
-  .hero h2 {
-    margin-top: 28px;
-    font-size: 30px;
+  .heroRole {
+    font-size: clamp(25px, 7vw, 32px);
   }
 
-  .hero p {
-    max-width: 34ch;
-    font-size: 15.5px;
-    line-height: 1.45;
-  }
-
-  .scrollCue {
-    bottom: 18px;
-    font-size: 26px;
+  .heroActions {
+    margin-top: 16px;
+    gap: 6px 20px;
+    font-size: 11px;
   }
 
   .section {
