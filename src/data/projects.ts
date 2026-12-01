@@ -86,6 +86,16 @@ const selectedProjects: (Omit<Project, "description" | "imageAlt"> & {
 
 const moreProjects = [
   {
+    name: "Pontos de Pelotas",
+    description: {
+      pt: "Mapa interativo de Pelotas para explorar pontos de interesse, filtrar por categoria e salvar novos locais no navegador.",
+      en: "An interactive map of Pelotas for exploring landmarks, filtering by category, and saving new places in the browser.",
+    },
+    technologies: { pt: "React / Leaflet / OpenStreetMap", en: "React / Leaflet / OpenStreetMap" },
+    year: "2026",
+    href: "https://github.com/MatheusCamacho/Projeto_Pontos_de_Pelotas",
+  },
+  {
     name: "Bolão da Copa",
     description: {
       pt: "Aplicação de terminal para administrar um bolão da Copa e simular a divisão do prêmio.",
