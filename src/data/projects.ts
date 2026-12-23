@@ -15,6 +15,23 @@ const selectedProjects: (Omit<Project, "description" | "imageAlt"> & {
   copy: Record<Locale, Pick<Project, "description" | "imageAlt">>;
 })[] = [
   {
+    name: "Ordyn",
+    slug: "ordyn",
+    copy: {
+      pt: {
+        description: "Editor visual de automações. Construa um fluxo, teste caminhos com dados de exemplo e confira as etapas percorridas em cada execução.",
+        imageAlt: "Editor visual do Ordyn com um fluxo de triagem de contatos",
+      },
+      en: {
+        description: "A visual automation editor. Build a workflow, test branches with sample data, and inspect the steps taken by each run.",
+        imageAlt: "Ordyn visual editor showing a contact routing workflow",
+      },
+    },
+    technologies: ["React", "NestJS", "PostgreSQL", "Valkey"],
+    variant: "dark",
+    image: "/projects/ordyn-editor.webp",
+  },
+  {
     name: "POKÉGRID",
     slug: "pokegrid",
     copy: {
@@ -65,23 +82,7 @@ const selectedProjects: (Omit<Project, "description" | "imageAlt"> & {
     variant: "light",
     image: "/projects/jobtrack.webp",
   },
-  {
-    name: "UniFlow",
-    slug: "uniflow",
-    copy: {
-      pt: {
-        description: "Organizador acadêmico com agenda, tarefas, disciplinas e sincronização em dois sentidos com o Google Calendar.",
-        imageAlt: "Agenda mensal, compromissos e formulário de eventos do UniFlow",
-      },
-      en: {
-        description: "An academic planner with a calendar, tasks, courses, and two-way Google Calendar sync.",
-        imageAlt: "UniFlow monthly calendar, appointments, and event form",
-      },
-    },
-    technologies: ["React", "FastAPI", "SQLite"],
-    variant: "light",
-    image: "/projects/uniflow-agenda.webp",
-  },
+
 ];
 
 const moreProjects = [

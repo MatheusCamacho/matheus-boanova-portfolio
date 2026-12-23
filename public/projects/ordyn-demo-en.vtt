@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.200
+Contact routing with two branches on the canvas.
+
+00:00:03.500 --> 00:00:07.200
+The condition checks the input score.
+
+00:00:07.700 --> 00:00:11.600
+The first simulation reaches the CRM action.
+
+00:00:12.700 --> 00:00:15.400
+I raise the minimum score to 90.
+
+00:00:16.200 --> 00:00:20.000
+With the higher threshold, the contact goes to review.
+
+00:00:21.000 --> 00:00:27.400
+I save the draft and publish the first local version.
+
+00:00:28.000 --> 00:00:33.800
+I open the published version and run another simulation.
+
+00:00:34.700 --> 00:00:42.400
+The history shows which steps ran and the simulation output.

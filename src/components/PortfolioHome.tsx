@@ -1,16 +1,20 @@
 import Link from "next/link";
 import { Header } from "@/components/Header";
+import { ProjectVideo } from "@/components/ProjectVideo";
+import { getCaseStudy } from "@/data/caseStudies";
 import { ProjectPreview } from "@/components/ProjectPreview";
 import { SectionLabel } from "@/components/SectionLabel";
 import { getMoreProjects, getSelectedProjects } from "@/data/projects";
 import { portfolioCopy } from "@/data/portfolioCopy";
-import { sectionIds, type Locale } from "@/lib/site";
+import { localizedPath, sectionIds, type Locale } from "@/lib/site";
 import { personalLinks } from "@/data/links";
 import styles from "@/app/page.module.css";
 
 export function PortfolioHome({ locale }: { locale: Locale }) {
   const copy = portfolioCopy[locale];
   const sections = sectionIds[locale];
+  const featured = getCaseStudy("uniflow", locale);
+  const projects = getSelectedProjects(locale);
   return (
     <main id="top" className={styles.page}>
       <Header locale={locale} />
@@ -50,9 +54,37 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
           </p>
         </div>
 
+        {featured?.demo && featured.liveUrl && (
+          <article id="uniflow" className={styles.featured}>
+            <div className={styles.featuredContent}>
+              <p className={styles.featuredLabel}>{copy.featuredProject}</p>
+              <h2 id="featured-uniflow"><Link href={localizedPath(locale, featured.slug)}>UniFlow</Link></h2>
+              <p className={styles.featuredSummary}>{featured.summary}</p>
+              <div className={styles.techList}>
+                {["React", "FastAPI", "PostgreSQL", "Firebase Cloud Messaging"].map((technology) => (
+                  <span key={technology}>{technology}</span>
+                ))}
+              </div>
+              <div className={styles.featuredActions}>
+                <Link className={styles.featuredPrimary} href={localizedPath(locale, featured.slug)}>
+                  {copy.readCase}<span aria-hidden="true">↗</span>
+                </Link>
+                <a href={featured.liveUrl} target="_blank" rel="noopener noreferrer">
+                  {copy.liveLink}<span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+            <figure className={styles.featuredMedia}>
+              <ProjectVideo demo={featured.demo} locale={locale} poster={featured.image}
+                className={styles.featuredVideo} labelledBy="featured-uniflow" describedBy="featured-uniflow-caption" />
+              <figcaption id="featured-uniflow-caption">{featured.demo.caption}</figcaption>
+            </figure>
+          </article>
+        )}
+
         <div className={styles.projectsGrid}>
-          {getSelectedProjects(locale).map((project) => (
-            <ProjectPreview key={project.slug} project={project} locale={locale} />
+          {projects.map((project) => (
+            <ProjectPreview key={project.slug} project={project} locale={locale} lead={project.slug === "ordyn"} />
           ))}
         </div>
       </section>
@@ -69,6 +101,7 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
           <p>
             {copy.aboutGoal}
           </p>
+          <p>{copy.aiConsultation}</p>
         </div>
 
         <div className={styles.experience}>

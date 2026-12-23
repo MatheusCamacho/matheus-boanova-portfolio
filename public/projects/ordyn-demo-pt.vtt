@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.200
+Triagem de contatos com dois caminhos no canvas.
+
+00:00:03.500 --> 00:00:07.200
+A condição avalia a pontuação de entrada.
+
+00:00:07.700 --> 00:00:11.600
+A primeira simulação indica o envio ao CRM.
+
+00:00:12.700 --> 00:00:15.400
+Aumento a pontuação mínima para 90.
+
+00:00:16.200 --> 00:00:20.000
+Com o novo limite, o contato segue para revisão.
+
+00:00:21.000 --> 00:00:27.400
+Salvo o rascunho e publico a primeira versão local.
+
+00:00:28.000 --> 00:00:33.800
+Abro a versão publicada e simulo novamente.
+
+00:00:34.700 --> 00:00:42.400
+O histórico mostra as etapas percorridas e a saída da simulação.

@@ -3,9 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
+import { ProjectVideo } from "@/components/ProjectVideo";
 import { getCaseStudy } from "@/data/caseStudies";
 import { portfolioCopy } from "@/data/portfolioCopy";
-import { languageAlternates, languageTags, locales, localizedPath, openGraphLocales, sectionIds, siteConfig, type Locale } from "@/lib/site";
+import { languageAlternates, localizedPath, openGraphLocales, sectionIds, siteConfig, type Locale } from "@/lib/site";
 import styles from "@/app/projetos/[slug]/project.module.css";
 
 export function caseStudyMetadata(locale: Locale, slug: string): Metadata {
@@ -77,18 +78,30 @@ export function CaseStudyPage({ locale, slug }: { locale: Locale; slug: string }
         </div>
       </section>
 
-      <section className={styles.coverSection}>
-        <div className={styles.cover}>
-          <Image
-            src={project.image}
-            alt={project.imageAlt}
-            fill
-            unoptimized={project.slug === "pokegrid" || project.image.endsWith(".svg")}
-            priority
-            sizes="(max-width: 900px) 100vw, 1400px"
-          />
-        </div>
-      </section>
+      {demo ? (
+        <section className={styles.demoSection} aria-labelledby="project-demo">
+          <h2 id="project-demo">{copy.demoTitle}</h2>
+          <figure className={styles.demo}>
+            <ProjectVideo demo={demo} locale={locale} poster={project.image} className={styles.demoVideo}
+              labelledBy="project-demo" describedBy="project-demo-caption project-demo-description" />
+            <figcaption id="project-demo-caption">{demo.caption}</figcaption>
+          </figure>
+          <p id="project-demo-description" className={styles.demoDescription}>{demo.description}</p>
+        </section>
+      ) : (
+        <section className={styles.coverSection}>
+          <div className={styles.cover}>
+            <Image
+              src={project.image}
+              alt={project.imageAlt}
+              fill
+              unoptimized={project.slug === "pokegrid" || project.image.endsWith(".svg")}
+              priority
+              sizes="(max-width: 900px) 100vw, 1400px"
+            />
+          </div>
+        </section>
+      )}
 
       <section className={styles.contentSection}>
         <div className={styles.sectionIndex}>01 — {copy.caseOverview}</div>
@@ -101,6 +114,9 @@ export function CaseStudyPage({ locale, slug }: { locale: Locale; slug: string }
             <div>
               {project.technologies.map((tech) => <span key={tech}>{tech}</span>)}
             </div>
+            {project.liveUrl && (
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">{copy.liveLink} ↗</a>
+            )}
             <a href={project.repository} target="_blank" rel="noopener noreferrer">{copy.codeLink} ↗</a>
             {project.release ? (
               <a href={project.release} target="_blank" rel="noopener noreferrer">{copy.releaseLink} ↗</a>
@@ -136,26 +152,6 @@ export function CaseStudyPage({ locale, slug }: { locale: Locale; slug: string }
           ) : null}
         </figure>
       ) : null}
-
-      {demo && (
-        <section className={styles.demoSection} aria-labelledby="project-demo">
-          <h2 id="project-demo">{copy.demoTitle}</h2>
-          <figure className={styles.demo}>
-            <video controls playsInline preload="none" poster={project.image}
-              aria-labelledby="project-demo" aria-describedby="project-demo-caption project-demo-description">
-              <source src={demo.src} type="video/mp4" />
-              {locales.map((language) => (
-                <track key={language} kind="captions" src={demo.captions[language]}
-                  srcLang={languageTags[language]} label={language === "pt" ? "Português" : "English"}
-                  default={language === locale} />
-              ))}
-              <a href={demo.src}>{copy.demoFallback}</a>
-            </video>
-            <figcaption id="project-demo-caption">{copy.demoCaption}</figcaption>
-          </figure>
-          <p id="project-demo-description" className={styles.demoDescription}>{copy.demoDescription}</p>
-        </section>
-      )}
 
       <section className={styles.contentSection}>
         <div className={styles.sectionIndex}>03 — {copy.caseDecisions}</div>
